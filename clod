@@ -16,5 +16,5 @@
 # echo
 # echo 'Are you an idiot [Y/y]'
 # read
-echo -e '\033[1;33mexec claude --dangerously-skip-permissions $@\033[0m'
+echo -e '\033[1;33mexec claude --dangerously-skip-permissions' $@ '\033[0m'
 exec claude --dangerously-skip-permissions $@
