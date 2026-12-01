@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # wh-describe-table - describe a table in the warehouse
 
 import argparse

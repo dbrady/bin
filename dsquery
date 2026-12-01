@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 # dsquery - Run sql query. Basically a CLI console until I can get DataGrip
 # licensed and running again. (At least, that's the theory. In practice, this
 # thing lives where I do and it is AWESOME. Keeping this around because CLI

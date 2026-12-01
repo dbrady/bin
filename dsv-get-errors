@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 #
 # dsv-get-errors - Look up migration errors in other table
 #

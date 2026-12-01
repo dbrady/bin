@@ -1,4 +1,4 @@
-#!/usr/bin/env python
+#!/usr/bin/env python3
 
 # check_mcloud_tables - Checks the list of known-problematic tables to see if
 # they exist in Snowflake. writes worky_tables.log, because DB clutters up
