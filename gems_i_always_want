@@ -1,0 +1,63 @@
+#!/usr/bin/env ruby
+#
+# 2023-08-28 - I ported this to ruby. I originally thought it was important to
+# use bash and xargs for speed, but I don't use it often (quarterly at most?)
+# and it makes a 26 second script run in 18 seconds. (When all the gems are
+# already installed. Actual compilation is going to further elimintate the
+# already negligible performance increase here.) Also, TIL that when I see an
+# oddity in the compile logs, I would like to know which gem that oddity is
+# coming from.
+require "shellwords"
+
+# BEGIN GEM LIST
+gem_list = %w(
+    clipboard
+    coderay
+    colorize
+    columnize
+    debug
+    deep_merge
+    dicks
+    extralite
+    faraday
+    figlet
+    irb
+    json
+    kramdown
+    kramdown-parser-gfm
+    lolcat
+    nokogiri
+    nyan
+    optimist
+    pry
+    pry-byebug
+    rack
+    rake
+    sequel
+    serve
+    sqlite3
+    term-ansicolor
+    text-table
+    thin
+    typhoeus
+    webrick
+) # END GEM LIST
+
+
+if __FILE__ == $0
+  if ARGV.include?("--full") || ARGV.include?("-f")
+    puts "\033[96;40m>> Installing the gems I always want...\033[96;0m"
+    gem_list.each do |gem|
+      puts "\033[1;37;44m  #{gem.ljust(40)}\033[96;0m"
+      command = "gem install #{gem}"
+      puts "\033[36m#{command}\033[0m"
+      system command
+      puts
+    end
+  else
+    puts "\033[96;40m>> Installing the gems I always want, all in one go...\033[96;0m"
+    command = "awk '/END GEM LIST/{exit} f; /BEGIN GEM LIST/{getline; f=1}' #{__FILE__.shellescape} | xargs gem install"
+    puts "\033[36m#{command}\033[0m"
+    system command
+  end
+end
