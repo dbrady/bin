@@ -100,7 +100,7 @@ end
 chafa_path = osx? ? "/opt/homebrew/bin/chafa" : `which chafa`.strip
 birb_filename = birb_filepath.split("/").last
 cache_filename = "#{birb_filename}.#{x}x#{y}.ansi"
-chafa_options= '--format symbols'
+chafa_options= '--format symbols --probe off'
 
 cache_filepath = File.join(BIRBS_CACHE_FOLDER, cache_filename)
 
