@@ -149,7 +149,7 @@ class Application
     run_command "remigrate -f" if migrate?
 
     if push?
-      puts "pushisg..."
+      puts "pushing..."
       if merged_clean?
         if merge?
           run_command "git push"
