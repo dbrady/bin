@@ -1,0 +1,19 @@
+#!/bin/bash
+# quiet mode: exits silently and returns bash status !!(we are logged in)
+# normal mode: prints "You are logged in" or not (and return bash status)
+#
+# The Zscaler tunnel logs a "ZApp Status" line every 1.5 seconds carrying the
+# private-apps login state: getZpnAuthState:AUTHENTICATED when logged in,
+# AUTHENTICATION_REQUIRED when the weekly SAML login has expired. A log older
+# than a minute means the tunnel isn't writing, so we can't confirm a login.
+
+log=$(ls -t /Library/Application\ Support/Zscaler/log-*/ZSATunnel_*.log 2>/dev/null | head -1)
+
+if [ -n "$(find "$log" -mmin -1 2>/dev/null)" ] &&
+       grep -F 'ZApp Status' "$log" | tail -1 | grep -q 'getZpnAuthState:AUTHENTICATED '; then
+    [ "$1" == "-q" ] || echo "You are logged in to Zscaler."
+    exit 0
+fi
+
+[ "$1" == "-q" ] || echo "You are NOT logged in to Zscaler."
+exit 1

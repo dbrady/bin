@@ -1,0 +1,6 @@
+#!/bin/bash
+message=$(zscaler-check-login)
+status=$?
+[ $status -eq 0 ] && color=32 || color=31
+echo -e "\033[${color}m${message}\033[0m"
+exit $status
